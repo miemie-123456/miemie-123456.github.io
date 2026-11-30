@@ -29,17 +29,16 @@
 
 ```js
 resumes: [
-  { label: "FDE 版", file: "assets/resume.pdf" },
-  { label: "AI 产品经理版", file: "assets/resume-pm.pdf" }
+  { label: "FDE 版", file: "assets/resume.pdf" }
 ]
 ```
 
-列表第一项就是首屏「下载简历 PDF」按钮指向的文件。
+第一项就是首屏「下载简历 PDF」按钮指向的文件。要放多个版本（比如技术版 / 产品版），在数组里加一项即可，页面会自动变成多个按钮。
 
 ## 三、换图片
 
-把图片放进 `assets/`，然后在 `data.js` 对应 `sections[].figure.src` 写路径即可。
-建议宽度 1400px 以内、单张 300KB 以下，加载更快。
+作品卡右侧的封面来自 `projects[].cover`，细节里的架构图来自 `projects[].sections[].figure.src`。
+把图片放进 `assets/`，改 `data.js` 里的路径即可。建议宽度 1200px 以内、单张 400KB 以下。
 
 ## 四、发布到 GitHub Pages
 

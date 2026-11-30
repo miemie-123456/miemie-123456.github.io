@@ -140,6 +140,9 @@
     font-style: normal; font-size: 12px; padding: 3px 10px; border-radius: 999px;
     border: 1px solid var(--line); color: var(--muted);
   }
+  .p-grid { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 28px; align-items: start; }
+  .p-cover { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
+  .p-cover img { display: block; width: 100%; height: 292px; object-fit: cover; object-position: top center; }
   .p-intro { margin: 0 0 20px; font-size: 15px; color: var(--ink); opacity: .92; }
   .p-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
   .p-metrics div { background: var(--panel); padding: 14px 14px 12px; }
@@ -216,6 +219,9 @@
     .p-metrics { grid-template-columns: repeat(2, 1fr); }
     .about { grid-template-columns: 1fr; gap: 30px; }
     .p-card { padding: 20px 18px 18px; }
+    .p-grid { grid-template-columns: 1fr; gap: 18px; }
+    .p-cover { order: -1; }
+    .p-cover img { height: 230px; }
     .sec-head .hint { display: none; }
   }
 </style>
@@ -329,17 +335,23 @@
     var card = document.createElement('article');
     card.className = 'p-card reveal';
 
-    var html = '<div class="p-top"><span class="p-no">' + (p.no || '') + '</span>' +
+    var main = '<div class="p-top"><span class="p-no">' + (p.no || '') + '</span>' +
       '<h3 class="p-title">' + p.title + '</h3><span class="p-link">case</span></div>' +
       '<p class="p-sub">' + (p.subtitle || '') + '</p>' +
       '<div class="p-tags">' + (p.tags || []).map(function (t) { return '<i>' + t + '</i>'; }).join('') + '</div>' +
       '<p class="p-intro">' + (p.intro || '') + '</p>';
 
     if (p.metrics && p.metrics.length) {
-      html += '<div class="p-metrics">' + p.metrics.map(function (m) {
+      main += '<div class="p-metrics">' + p.metrics.map(function (m) {
         return '<div><div class="n">' + m.n + '</div><div class="l">' + m.l + '</div></div>';
       }).join('') + '</div>';
     }
+
+    var cover = p.cover
+      ? '<div class="p-cover"><img src="' + p.cover + '" alt="' + p.title + ' 界面截图" loading="lazy"></div>'
+      : '';
+
+    var html = '<div class="p-grid"><div class="p-main">' + main + '</div>' + cover + '</div>';
 
     if (p.sections && p.sections.length) {
       html += '<details class="more"><summary>展开细节：架构 / 流程 / 发布</summary><div class="p-body">';
