@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陈韵诗 · 赛博名片</title>
-<meta name="description" content="陈韵诗的个人作品集：五迷练团微信小程序、跨境电商 AI 客服、B2B 工业机器人 AI 询盘。">
+<meta name="description" content="陈韵诗的个人作品集：AI 询盘与智能报价、AICRM、跨境电商 AI 客服、五迷练团和小程序矩阵。">
 <style>
   :root {
     --bg: #0a0b0d;
@@ -144,7 +144,7 @@
   .p-cover { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
   .p-cover img { display: block; width: 100%; height: 292px; object-fit: cover; object-position: top center; }
   .p-intro { margin: 0 0 20px; font-size: 15px; color: var(--ink); opacity: .92; }
-  .p-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+  .p-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
   .p-metrics div { background: var(--panel); padding: 14px 14px 12px; }
   .p-card:hover .p-metrics div { background: var(--panel-2); }
   .p-metrics .n { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
@@ -158,6 +158,7 @@
   details.more summary::before { content: "＋"; color: var(--accent); font-size: 14px; }
   details.more[open] summary::before { content: "－"; }
   details.more summary:hover { color: var(--ink); }
+  .p-grid.no-cover { grid-template-columns: minmax(0, 1fr); }
   .p-body { padding-top: 18px; }
   .p-body h4 { font-size: 16px; margin: 24px 0 8px; font-weight: 600; }
   .p-body h4:first-child { margin-top: 4px; }
@@ -216,7 +217,6 @@
     section { padding: 60px 0; }
     .nav { gap: 16px; }
     .nav a { font-size: 13px; }
-    .p-metrics { grid-template-columns: repeat(2, 1fr); }
     .about { grid-template-columns: 1fr; gap: 30px; }
     .p-card { padding: 20px 18px 18px; }
     .p-grid { grid-template-columns: 1fr; gap: 18px; }
@@ -293,7 +293,7 @@
   </div>
 </footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261203"></script>
 <script>
 (function () {
   var D = window.CARD_DATA;
@@ -351,7 +351,7 @@
       ? '<div class="p-cover"><img src="' + p.cover + '" alt="' + p.title + ' 界面截图" loading="lazy"></div>'
       : '';
 
-    var html = '<div class="p-grid"><div class="p-main">' + main + '</div>' + cover + '</div>';
+    var html = '<div class="p-grid' + (cover ? '' : ' no-cover') + '"><div class="p-main">' + main + '</div>' + cover + '</div>';
 
     if (p.sections && p.sections.length) {
       html += '<details class="more"><summary>展开细节：架构 / 流程 / 发布</summary><div class="p-body">';
